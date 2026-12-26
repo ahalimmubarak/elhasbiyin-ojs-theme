@@ -212,9 +212,13 @@ class ThemenewThemePlugin extends ThemePlugin
             $publicFilesDir = $baseUrl . '/' . $publicFileManager->getContextFilesPath($context->getId());
             $homepageImageUrl = $publicFilesDir . '/' . $homepageImage['uploadName'];
             [$r, $g, $b] = $this->hexToRgb($baseColour);
+            // Deepen the header green smoothly (~42% darker) while preserving the brand hue
+            $dr = (int) round($r * 0.58);
+            $dg = (int) round($g * 0.58);
+            $db = (int) round($b * 0.58);
 
-            $inlineCss .= "\n.tm-header { background: linear-gradient(90deg, rgba({$r}, {$g}, {$b}, 1) 0%, rgba({$r}, {$g}, {$b}, 1) 35%, rgba({$r}, {$g}, {$b}, 0.78) 50%, rgba({$r}, {$g}, {$b}, 0.50) 70%, rgba({$r}, {$g}, {$b}, 0.42) 100%), right center / cover no-repeat url(\"{$homepageImageUrl}\") !important; background-color: {$baseColour} !important; --tm-header-text: #ffffff; }"
-                . "\n@media (max-width: 991.98px) { .tm-header { background: linear-gradient(135deg, rgba({$r}, {$g}, {$b}, 0.88) 0%, rgba({$r}, {$g}, {$b}, 0.62) 100%), center / cover no-repeat url(\"{$homepageImageUrl}\") !important; } }"
+            $inlineCss .= "\n.tm-header { background: linear-gradient(90deg, rgba({$dr}, {$dg}, {$db}, 1) 0%, rgba({$dr}, {$dg}, {$db}, 1) 35%, rgba({$dr}, {$dg}, {$db}, 0.80) 50%, rgba({$dr}, {$dg}, {$db}, 0.54) 70%, rgba({$dr}, {$dg}, {$db}, 0.44) 100%), right center / cover no-repeat url(\"{$homepageImageUrl}\") !important; background-color: rgb({$dr}, {$dg}, {$db}) !important; --tm-header-text: #ffffff; }"
+                . "\n@media (max-width: 991.98px) { .tm-header { background: linear-gradient(135deg, rgba({$dr}, {$dg}, {$db}, 0.90) 0%, rgba({$dr}, {$dg}, {$db}, 0.66) 100%), center / cover no-repeat url(\"{$homepageImageUrl}\") !important; } }"
                 . "\n.page_index_journal .homepage_image { display: none; }";
         }
 
