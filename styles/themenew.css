@@ -1116,23 +1116,23 @@ a:focus {
 
 .themenew-badge-logo {
 	display: block;
-	max-height: 34px;
-	max-width: 170px;
+	height: 28px;
+	max-height: 28px;
+	max-width: 155px;
 	width: auto;
-	height: auto;
 	object-fit: contain;
 }
 
 .themenew-badge-icon {
 	display: block;
-	width: 28px;
-	height: 28px;
-	flex: 0 0 28px;
+	width: 26px;
+	height: 26px;
+	flex: 0 0 26px;
 	object-fit: contain;
 }
 
 .themenew-badge-name {
-	font-size: 0.95rem;
+	font-size: 0.96rem;
 	font-weight: 700;
 	color: #3c4043;
 }
