@@ -28,13 +28,7 @@
 			if (!header) {
 				return;
 			}
-			if (window.innerWidth < 992 && isStickyCompact) {
-				isStickyCompact = false;
-				header.classList.remove('themenew-scrolled');
-				if (spacer) {
-					spacer.style.minHeight = '';
-				}
-			} else if (!isStickyCompact) {
+			if (!isStickyCompact) {
 				expandedHeight = header.offsetHeight;
 			}
 		});
@@ -71,9 +65,9 @@
 			window.requestAnimationFrame(function () {
 				var scrollY = window.scrollY || window.pageYOffset || 0;
 
-				if (header && config.stickyHeader && window.innerWidth >= 992) {
-					var enterThreshold = (expandedHeight || 190) + 12;
-					var exitThreshold = Math.max(40, (expandedHeight || 190) - 64);
+				if (header && config.stickyHeader) {
+					var enterThreshold = (expandedHeight || 150) + 12;
+					var exitThreshold = Math.max(40, (expandedHeight || 150) - 64);
 
 					if (!isStickyCompact && scrollY > enterThreshold) {
 						expandedHeight = header.offsetHeight;
