@@ -1,0 +1,21 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Node / Build artifacts (if added in the future)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
